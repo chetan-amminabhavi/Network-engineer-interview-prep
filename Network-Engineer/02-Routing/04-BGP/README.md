@@ -424,6 +424,7 @@ All labs work in **CML** or **EVE-NG** with IOSv/CSR routers. Use loopbacks as t
  Lo0 1.1.1.1/32               Lo0 2.2.2.2/32
  Lo1 192.168.1.0/24           Lo1 192.168.2.0/24
 ```
+<img width="1504" height="376" alt="image" src="https://github.com/user-attachments/assets/8756f387-61f7-4004-89ad-8765b69734d3" />
 
 **Config**
 ```
@@ -460,6 +461,7 @@ router bgp 65002
 [ISP R4 AS 65100] --- [R1] --- [R2] --- [R3]
                       (AS 65001, OSPF area 0 inside, iBGP full mesh on loopbacks)
 ```
+<img width="1568" height="294" alt="image" src="https://github.com/user-attachments/assets/c7d11d0a-3f57-41c6-a7b2-3c76ca43a457" />
 
 **Steps**
 1. Run OSPF on R1, R2, R3 and advertise loopbacks
@@ -492,6 +494,7 @@ router bgp 65001
                           (Customer AS 65001)
                        LAN 172.16.0.0/16 behind both
 ```
+<img width="1025" height="1176" alt="image" src="https://github.com/user-attachments/assets/704535aa-cd5d-4e57-a0bc-55616c3be043" />
 
 **Goals**
 1. **Outbound:** all traffic leaves via ISP-A (Local Preference 200 on routes from ISP-A)
@@ -531,6 +534,7 @@ router bgp 65001
         /   |   \
       R2   R3   R4      (all AS 65001, clients of R1, no iBGP between clients)
 ```
+<img width="1356" height="888" alt="image" src="https://github.com/user-attachments/assets/b5a6460e-3bc2-4093-8123-da31aafbb026" />
 
 **Steps**
 1. Remove the full mesh; only peer R2, R3, R4 with R1
